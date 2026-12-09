@@ -1,0 +1,39 @@
+class Solution:
+    def strStr(self, haystack: str, needle: str) -> int:
+        if not needle:
+            return 0
+        
+        if len(needle)>len(haystack):
+            return -1
+
+        lps = [0] * len(needle)
+
+        prev=0
+        i=1
+
+        while i < len(needle):
+            if needle[i] == needle[prev]:
+                prev += 1
+                lps[i] = prev
+                i += 1
+            elif prev == 0:
+                i += 1
+            else:
+                prev = lps[prev-1]
+            
+        print(lps)
+
+        i,j = 0,0
+
+        while i<len(haystack):
+            if haystack[i] == needle[j]:
+                i+=1
+                j+=1
+                if j == len(needle):
+                    return i-j
+            elif j == 0:
+                i+=1
+            else:
+                j = lps[j-1]
+        
+        return -1
