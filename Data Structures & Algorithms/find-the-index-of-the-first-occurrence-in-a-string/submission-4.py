@@ -1,0 +1,17 @@
+class Solution:
+    def strStr(self, haystack: str, needle: str) -> int:
+        if not needle:
+            return 0
+        
+        if len(needle)>len(haystack):
+            return -1
+
+        for i in range(0,len(haystack)-len(needle)+1):
+            j = 0
+            while j<len(needle) and haystack[i] == needle[j]:
+                j+=1
+                i+=1
+            if j==len(needle):
+                return i-j
+
+        return -1
